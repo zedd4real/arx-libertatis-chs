@@ -1,10 +1,31 @@
 # Arx Libertatis 简体中文汉化补丁
 
-[Arx Fatalis](https://store.steampowered.com/app/1700/) 的社区简体中文本地化补丁，面向 [Arx Libertatis](https://arx-libertatis.org/) 1.2.1（兼容的 1.2.x 版本通常也可使用）。
+[Arx Fatalis](https://store.steampowered.com/app/1700/) 的社区简体中文本地化补丁。
 
 这是非官方补丁，与 Arkane Studios、Bethesda、Steam 或 Arx Libertatis 开发团队均无关联。
 
+## 适用版本与版本号
+
+| 项目 | 版本 | 说明 |
+| --- | --- | --- |
+| 原版游戏数据（Arx Fatalis） | 1.21 / 1.22 | Steam 版游戏资源的数据版本 |
+| 社区引擎（Arx Libertatis） | 1.2.1（兼容的 1.2.x 通常也可用） | 运行本补丁所需的社区移植引擎 |
+| 本汉化补丁 | 1.2.4 | 本项目的发布版本 |
+
+> **版本号提醒**：`1.21 / 1.22` 是原版 Arx Fatalis 的数据版本；`1.2.1 / 1.2.x` 是 Arx Libertatis 引擎的版本。它们属于不同的版本体系，请不要把“Arx Libertatis 1.2.1”和“原版数据 1.21/1.22”当成同一个版本序列。
+
 > 简体中文文本和字体通过独立的语言 ID `simpchinese` 加载，不覆盖原版或其乐繁体汉化补丁的任何文件。
+
+## 前置条件
+
+本补丁只包含简体中文语言资源和字体，**不包含 Arx Libertatis 引擎**。玩家需要自行准备：
+
+1. Steam 版 Arx Fatalis（原版游戏数据版本 1.21 / 1.22）。
+2. 将 [Arx Libertatis 1.2.1](https://arx-libertatis.org/download) 安装到游戏目录。
+3. 安装界面提供可点击的“官网下载 Arx Libertatis 1.2.1”链接；如果检测到原版目录但缺少引擎，会禁用安装按钮并提示先安装 Arx Libertatis。
+4. 安装程序会检查 `data.pak` 与 `bin\x64\arx.exe`（或 `bin\x86\arx.exe`）；如果没有安装 Arx Libertatis，不会继续安装。
+
+<h2 align="center">⚠️ 请先自行安装 <a href="https://arx-libertatis.org/">Arx Libertatis</a>，否则补丁将无法运行！</h2>
 
 ## 特性
 
@@ -26,16 +47,17 @@
 
 请前往本仓库的 **Releases** 页面下载最新版本：
 
-- `ArxLibertatis-zhCN-Setup-1.2.2.exe` — 安装程序
-- `ArxLibertatis-zhCN-1.2.2-Release.zip` — 安装程序、说明、许可证和校验值的完整打包
+- `ArxLibertatis-zhCN-Setup-1.2.4.exe` — 安装程序
+- `ArxLibertatis-zhCN-1.2.4-Release.zip` — 安装程序、说明、许可证和校验值的完整打包
 - `SHA256SUMS.txt` — SHA-256 校验值
 
 请优先下载完整的 Release ZIP 并保留其中的 `OFL.txt`。
 
 ## 安装
 
+0. 先确认已安装 Steam 版 Arx Fatalis 和 Arx Libertatis 1.2.1（见“前置条件”）。
 1. 关闭正在运行的 Arx Libertatis / Arx Fatalis。
-2. 运行 `ArxLibertatis-zhCN-Setup-1.2.2.exe`。
+2. 运行 `ArxLibertatis-zhCN-Setup-1.2.4.exe`。
 3. Windows 会弹出“用户账户控制”（UAC）提示，点击 **是** 允许管理员权限。
 4. 确认游戏目录（应包含 `data.pak` 与 `bin\x64\arx.exe`），保持勾选“安装后自动切换到简体中文（保留英文语音）”。
 5. 点击 **安装补丁**，启动游戏后在“选项 → 语言设置”中确认文本为“简体中文”、语音为“English”。
@@ -83,7 +105,8 @@
 
 ## 兼容性
 
-- 使用 Steam 版 Arx Fatalis 1.21/1.22 数据与 Arx Libertatis 1.2.1。
+- 使用 Steam 版 Arx Fatalis **1.21/1.22 游戏数据**（原版数据版本）与 **Arx Libertatis 1.2.1 引擎**（社区引擎版本）。两者版本号体系不同，不是同一个版本。
+- 安装包与安装后的说明中，“补丁版本 1.2.4”仅指本简体中文补丁的版本。
 - 原版 `arx.exe` 不支持动态语言 ID 与新增字体，请通过 Arx Libertatis 启动。
 - 不依赖其乐汉化修正补丁；无论是否安装其乐补丁，本补丁都可使用，且不会覆盖其文件。
 - 简体文本、字体与 `simpchinese` 资源不修改 `arx.exe`、DLL、`data.pak`、`data2.pak`、`loc.pak`、`SFX.pak`、`speech.pak` 等任何原版文件。
@@ -110,15 +133,19 @@
 
 在 UAC 提示中点击“是”。如果管理员权限下仍不能写入游戏目录，安装程序会自动改用用户数据目录。
 
+**安装时提示“不是有效的 Arx Libertatis 游戏目录”？**
+
+本补丁不包含 Arx Libertatis 引擎。请先从 https://arx-libertatis.org/download 安装 1.2.1，确认游戏目录中有 `bin\x64\arx.exe`（或 `bin\x86\arx.exe`），再运行安装程序。
+
 ## 校验
 
 发布文件的 SHA-256 位于 Release 页面的 `SHA256SUMS.txt` 中。
 
-当前版本（v1.2.2）主要文件：
+当前版本（v1.2.4）主要文件：
 
 ```text
-9e3472967e3e48588dcf5f1296fcaebfe7d4f20f120b13eef87eed4ff805f26c  ArxLibertatis-zhCN-Setup-1.2.2.exe
-e12b3aade8abc7bf41403723c577329014c790a7280b0d1cebe7c6e7e1eeda2f  ArxLibertatis-zhCN-1.2.2-Release.zip
+2ed844bae104659f24f05b52a6053623bb927de75a7ff569c1d494a77997ba03  ArxLibertatis-zhCN-Setup-1.2.4.exe
+7a62b6ab1baf156aa36b3d5cb68803ed10034fe64811edee2dae37aea2160d7c  ArxLibertatis-zhCN-1.2.4-Release.zip
 ```
 
 ## 来源与许可
